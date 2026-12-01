@@ -1,0 +1,35 @@
+.dc-geo {
+  box-sizing: border-box;
+  width: var(--dc-geo-width, 100%);
+  max-width: 100%;
+  background: var(--dc-geo-bg, #f7f8fa);
+  color: var(--dc-geo-color, #1c2330);
+  border: 1px solid var(--dc-geo-border, #d5dbe3);
+  border-radius: 8px;
+  padding: var(--dc-geo-padding, 20px);
+  margin-top: var(--dc-geo-margin-top, 0);
+  margin-right: auto;
+  margin-bottom: var(--dc-geo-margin-bottom, 24px);
+  margin-left: auto;
+}
+
+.dc-geo .dc-geo__title {
+  margin: 0 0 0.6rem;
+  color: inherit;
+  font-size: var(--dc-geo-title-size, 22px);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.dc-geo .dc-geo__body {
+  font-size: var(--dc-geo-text-size, 16px);
+  line-height: 1.6;
+}
+
+.dc-geo .dc-geo__body p {
+  margin: 0 0 0.75em;
+}
+
+.dc-geo .dc-geo__body p:last-child {
+  margin-bottom: 0;
+}

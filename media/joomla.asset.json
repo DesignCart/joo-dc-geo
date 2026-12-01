@@ -1,0 +1,25 @@
+{
+  "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
+  "name": "plg_content_dc_geo",
+  "version": "1.1.1",
+  "description": "Design Cart Geo",
+  "license": "GPL-3.0-or-later",
+  "assets": [
+    {
+      "name": "plg_content_dc_geo.admin",
+      "type": "script",
+      "uri": "plg_content_dc_geo/admin.js",
+      "version": "1.1.1",
+      "dependencies": ["core"],
+      "attributes": {
+        "defer": true
+      }
+    },
+    {
+      "name": "plg_content_dc_geo.site",
+      "type": "style",
+      "uri": "plg_content_dc_geo/dc-geo.css",
+      "version": "1.1.3"
+    }
+  ]
+}

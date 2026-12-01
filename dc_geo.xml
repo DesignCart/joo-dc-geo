@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="content" method="upgrade">
+    <name>plg_content_dc_geo</name>
+    <author>Paweł Nosko</author>
+    <authorEmail>info@designcart.pl</authorEmail>
+    <authorUrl>https://pawelnosko.pl</authorUrl>
+    <creationDate>2026-12</creationDate>
+    <copyright>Copyright (C) Design Cart. All rights reserved.</copyright>
+    <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+    <version>1.1.0</version>
+    <description>PLG_CONTENT_DC_GEO_XML_DESCRIPTION</description>
+    <namespace path="src">Joomla\Plugin\Content\Dcgeo</namespace>
+    <files>
+        <filename>LICENSE.txt</filename>
+        <folder plugin="dc_geo">services</folder>
+        <folder>src</folder>
+        <folder>forms</folder>
+    </files>
+    <media folder="media" destination="plg_content_dc_geo">
+        <filename>joomla.asset.json</filename>
+        <folder>css</folder>
+        <folder>js</folder>
+    </media>
+    <languages folder="language">
+        <language tag="en-GB">en-GB/plg_content_dc_geo.ini</language>
+        <language tag="en-GB">en-GB/plg_content_dc_geo.sys.ini</language>
+        <language tag="pl-PL">pl-PL/plg_content_dc_geo.ini</language>
+        <language tag="pl-PL">pl-PL/plg_content_dc_geo.sys.ini</language>
+    </languages>
+    <config>
+        <fields name="params" addfieldprefix="Joomla\Plugin\Content\Dcgeo\Field">
+            <fieldset name="connection" label="PLG_CONTENT_DC_GEO_FIELDSET_API">
+                <field
+                    name="provider"
+                    type="list"
+                    default="deepseek"
+                    label="PLG_CONTENT_DC_GEO_PROVIDER"
+                    description="PLG_CONTENT_DC_GEO_PROVIDER_DESC"
+                    validate="options"
+                >
+                    <option value="deepseek">PLG_CONTENT_DC_GEO_PROVIDER_DEEPSEEK</option>
+                    <option value="openai">PLG_CONTENT_DC_GEO_PROVIDER_OPENAI</option>
+                </field>
+                <field
+                    name="api_key"
+                    type="password"
+                    filter="raw"
+                    autocomplete="off"
+                    label="PLG_CONTENT_DC_GEO_API_KEY"
+                    description="PLG_CONTENT_DC_GEO_API_KEY_DESC"
+                />
+                <field
+                    name="model"
+                    type="text"
+                    default=""
+                    filter="string"
+                    hint="deepseek-flash"
+                    label="PLG_CONTENT_DC_GEO_MODEL"
+                    description="PLG_CONTENT_DC_GEO_MODEL_DESC"
+                />
+                <field
+                    name="connection_test"
+                    type="Connectiontest"
+                    label="PLG_CONTENT_DC_GEO_TEST"
+                    description="PLG_CONTENT_DC_GEO_TEST_DESC"
+                    filter="unset"
+                />
+            </fieldset>
+            <fieldset name="content" label="PLG_CONTENT_DC_GEO_FIELDSET_CONTENT">
+                <field
+                    name="section_titles"
+                    type="Languagetitles"
+                    filter="raw"
+                    label="PLG_CONTENT_DC_GEO_SECTION_TITLES"
+                    description="PLG_CONTENT_DC_GEO_SECTION_TITLES_DESC"
+                />
+                <field
+                    name="prompt"
+                    type="textarea"
+                    rows="8"
+                    filter="raw"
+                    label="PLG_CONTENT_DC_GEO_PROMPT"
+                    description="PLG_CONTENT_DC_GEO_PROMPT_DESC"
+                    default="Przygotuj zwięzłą, samodzielną odpowiedź na temat poniższego artykułu. Tekst będzie pokazany na stronie jako szybka odpowiedź dla czytelników i robotów AI. Użyj języka artykułu. Korzystaj wyłącznie z informacji zawartych w artykule i niczego nie dopowiadaj. Pomiń nagłówek oraz wstępy w stylu oto skrót. Pisz konkretnie, pełnymi zdaniami."
+                />
+                <field
+                    name="summary_words"
+                    type="number"
+                    default="80"
+                    min="20"
+                    max="500"
+                    step="1"
+                    filter="integer"
+                    label="PLG_CONTENT_DC_GEO_SUMMARY_WORDS"
+                    description="PLG_CONTENT_DC_GEO_SUMMARY_WORDS_DESC"
+                />
+                <field
+                    name="auto"
+                    type="radio"
+                    default="0"
+                    filter="integer"
+                    label="PLG_CONTENT_DC_GEO_AUTO"
+                    description="PLG_CONTENT_DC_GEO_AUTO_DESC"
+                    layout="joomla.form.field.radio.switcher"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field
+                    name="auto_note"
+                    type="note"
+                    description="PLG_CONTENT_DC_GEO_AUTO_NOTE"
+                    class="alert alert-warning"
+                />
+                <field
+                    name="placement"
+                    type="list"
+                    default="hook"
+                    label="PLG_CONTENT_DC_GEO_PLACEMENT"
+                    description="PLG_CONTENT_DC_GEO_PLACEMENT_DESC"
+                >
+                    <option value="hook">PLG_CONTENT_DC_GEO_PLACEMENT_HOOK</option>
+                    <option value="before">PLG_CONTENT_DC_GEO_PLACEMENT_BEFORE</option>
+                    <option value="after">PLG_CONTENT_DC_GEO_PLACEMENT_AFTER</option>
+                    <option value="prepend">PLG_CONTENT_DC_GEO_PLACEMENT_PREPEND</option>
+                    <option value="append">PLG_CONTENT_DC_GEO_PLACEMENT_APPEND</option>
+                </field>
+                <field
+                    name="placement_selector"
+                    type="text"
+                    default=""
+                    filter="string"
+                    hint=".article-toc-bar"
+                    showon="placement!:hook"
+                    label="PLG_CONTENT_DC_GEO_PLACEMENT_SELECTOR"
+                    description="PLG_CONTENT_DC_GEO_PLACEMENT_SELECTOR_DESC"
+                />
+            </fieldset>
+            <fieldset name="appearance" label="PLG_CONTENT_DC_GEO_FIELDSET_APPEARANCE">
+                <field
+                    name="background"
+                    type="color"
+                    default="#f7f8fa"
+                    format="hex"
+                    label="PLG_CONTENT_DC_GEO_BG"
+                />
+                <field
+                    name="font_color"
+                    type="color"
+                    default="#1c2330"
+                    format="hex"
+                    label="PLG_CONTENT_DC_GEO_COLOR"
+                />
+                <field
+                    name="border_color"
+                    type="color"
+                    default="#d5dbe3"
+                    format="hex"
+                    label="PLG_CONTENT_DC_GEO_BORDER"
+                />
+                <field
+                    name="title_size"
+                    type="number"
+                    default="22"
+                    min="12"
+                    max="72"
+                    step="1"
+                    filter="integer"
+                    label="PLG_CONTENT_DC_GEO_TITLE_SIZE"
+                    description="PLG_CONTENT_DC_GEO_TITLE_SIZE_DESC"
+                />
+                <field
+                    name="text_size"
+                    type="number"
+                    default="16"
+                    min="12"
+                    max="32"
+                    step="1"
+                    filter="integer"
+                    label="PLG_CONTENT_DC_GEO_TEXT_SIZE"
+                    description="PLG_CONTENT_DC_GEO_TEXT_SIZE_DESC"
+                />
+                <field
+                    name="padding"
+                    type="number"
+                    default="20"
+                    min="0"
+                    max="80"
+                    step="1"
+                    filter="integer"
+                    label="PLG_CONTENT_DC_GEO_PADDING"
+                    description="PLG_CONTENT_DC_GEO_PADDING_DESC"
+                />
+                <field
+                    name="width"
+                    type="text"
+                    default="100%"
+                    filter="string"
+                    hint="100% / 720px"
+                    label="PLG_CONTENT_DC_GEO_WIDTH"
+                    description="PLG_CONTENT_DC_GEO_WIDTH_DESC"
+                />
+                <field
+                    name="css_class"
+                    type="text"
+                    default=""
+                    filter="string"
+                    hint="moja-klasa inna-klasa"
+                    label="PLG_CONTENT_DC_GEO_CSS_CLASS"
+                    description="PLG_CONTENT_DC_GEO_CSS_CLASS_DESC"
+                />
+                <field
+                    name="margin_top"
+                    type="number"
+                    default="0"
+                    min="0"
+                    max="200"
+                    step="1"
+                    filter="integer"
+                    label="PLG_CONTENT_DC_GEO_MARGIN_TOP"
+                    description="PLG_CONTENT_DC_GEO_MARGIN_DESC"
+                />
+                <field
+                    name="margin_bottom"
+                    type="number"
+                    default="24"
+                    min="0"
+                    max="200"
+                    step="1"
+                    filter="integer"
+                    label="PLG_CONTENT_DC_GEO_MARGIN_BOTTOM"
+                    description="PLG_CONTENT_DC_GEO_MARGIN_DESC"
+                />
+            </fieldset>
+        </fields>
+    </config>
+    <updateservers>
+        <server type="extension" name="UPDATE_SERVER">https://www.designcart.pl/download/updates/update_plg_content_dc_geo.xml</server>
+    </updateservers>
+</extension>

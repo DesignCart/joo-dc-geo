@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <fields name="attribs" addfieldprefix="Joomla\Plugin\Content\Dcgeo\Field">
+        <fieldset
+            name="dcgeo"
+            label="PLG_CONTENT_DC_GEO_TAB"
+            description="PLG_CONTENT_DC_GEO_TAB_DESC"
+        >
+            <field
+                name="dc_geo_summary"
+                type="Summary"
+                label="PLG_CONTENT_DC_GEO_SUMMARY_LABEL"
+                description="PLG_CONTENT_DC_GEO_SUMMARY_DESC"
+                rows="12"
+                filter="raw"
+                class="form-control"
+            />
+        </fieldset>
+    </fields>
+</form>
